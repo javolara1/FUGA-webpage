@@ -1,4 +1,5 @@
 {
+	"packageManager": "pnpm@10.33.0",
 	"name": "fuga-ui",
 	"private": true,
 	"version": "0.0.1",
@@ -16,7 +17,7 @@
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint .",
 		"test:unit": "vitest",
-		"test": "npm run test:unit -- --run && npm run test:e2e",
+		"test": "pnpm run test:unit -- --run && pnpm run test:e2e",
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {

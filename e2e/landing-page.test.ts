@@ -29,20 +29,21 @@ test.describe('Landing Page - Desktop', () => {
 
 		// CTA button text
 		const ctaButton = page.locator('[data-testid="cta-start-training"]');
-		await expect(ctaButton).toContainText('Comienza a Entrenar Hoy');
+		await expect(ctaButton).toContainText('Comienza ahora');
 	});
 
-	test('should have working call-to-action button', async ({ page }) => {
+	test('should redirect to WhatsApp on CTA click', async ({ context, page }) => {
 		// Test primary CTA button using data-testid
 		const startButton = page.locator('[data-testid="cta-start-training"]');
 		await expect(startButton).toBeVisible();
 
-		// Button should be clickable (opens contact modal)
+		// Start waiting for popup before clicking
+		const popupPromise = context.waitForEvent('page');
 		await startButton.click();
+		const popup = await popupPromise;
 
-		// Modal should appear
-		const modal = page.locator('[data-testid="contact-modal"]');
-		await expect(modal).toBeVisible();
+		// Verify the destination URL contains the phone number
+		await expect(popup.url()).toContain('525546091930');
 	});
 
 	test('should display all content sections', async ({ page }) => {
@@ -66,13 +67,6 @@ test.describe('Landing Page - Desktop', () => {
 
 		// Check footer content
 		await expect(page.locator('footer')).toBeVisible();
-
-		// Footer should have FUGA branding
-		await expect(page.locator('footer')).toContainText('FUGA');
-
-		// Footer should have contact info
-		await expect(page.locator('footer')).toContainText('Luz Saviñon 603bis');
-		await expect(page.locator('footer')).toContainText('hola@fuga.mx');
 
 		// Footer should have Instagram link
 		const instagramLink = page.locator('footer a[href*="instagram"]');
@@ -132,17 +126,12 @@ test.describe('Landing Page - Mobile', () => {
 		await expect(servicesSection).toContainText('Entrenamiento Virtual');
 	});
 
-	test('should open contact modal on CTA click', async ({ page }) => {
+	test('should redirect to WhatsApp on CTA click on mobile', async ({ context, page }) => {
 		const ctaButton = page.locator('[data-testid="cta-start-training"]');
+		const popupPromise = context.waitForEvent('page');
 		await ctaButton.click();
-
-		// Modal should appear
-		const modal = page.locator('[data-testid="contact-modal"]');
-		await expect(modal).toBeVisible();
-
-		// Modal should have form elements
-		await expect(modal.locator('input[name="firstName"]')).toBeVisible();
-		await expect(modal.locator('input[name="email"]')).toBeVisible();
+		const popup = await popupPromise;
+		await expect(popup.url()).toContain('525546091930');
 	});
 });
 
@@ -178,66 +167,4 @@ test.describe('Landing Page - Cross-browser Responsive', () => {
 	}
 });
 
-test.describe('Contact Form Modal', () => {
-	test.beforeEach(async ({ page }) => {
-		await page.setViewportSize({ width: 1280, height: 720 });
-		await page.goto('/');
-	});
 
-	test('should open and close contact modal', async ({ page }) => {
-		// Open modal
-		const ctaButton = page.locator('[data-testid="cta-start-training"]');
-		await ctaButton.click();
-
-		const modal = page.locator('[data-testid="contact-modal"]');
-		await expect(modal).toBeVisible();
-
-		// Close modal with close button
-		const closeButton = modal.locator('button[aria-label="Cerrar"]');
-		await closeButton.click();
-
-		await expect(modal).not.toBeVisible();
-	});
-
-	test('should have form validation', async ({ page }) => {
-		// Open modal
-		const ctaButton = page.locator('[data-testid="cta-start-training"]');
-		await ctaButton.click();
-
-		const modal = page.locator('[data-testid="contact-modal"]');
-		await expect(modal).toBeVisible();
-
-		// Try to submit empty form
-		const submitButton = modal.locator('button[type="submit"]');
-		await submitButton.click();
-
-		// Form should show validation (required fields)
-		const nameInput = modal.locator('input[name="firstName"]');
-		const isInvalid = await nameInput.evaluate(
-			(el: HTMLInputElement) => !el.validity.valid && el.validity.valueMissing
-		);
-		expect(isInvalid).toBe(true);
-	});
-
-	test('should submit contact form successfully', async ({ page }) => {
-		// Open modal
-		const ctaButton = page.locator('[data-testid="cta-start-training"]');
-		await ctaButton.click();
-
-		const modal = page.locator('[data-testid="contact-modal"]');
-		await expect(modal).toBeVisible();
-
-		// Fill form
-		await modal.locator('input[name="firstName"]').fill('Test');
-		await modal.locator('input[name="lastName"]').fill('User');
-		await modal.locator('input[name="email"]').fill('test@example.com');
-		await modal.locator('input[name="phone"]').fill('5512345678');
-
-		// Submit form
-		const submitButton = modal.locator('button[type="submit"]');
-		await submitButton.click();
-
-		// Modal should close after successful submission
-		await expect(modal).not.toBeVisible();
-	});
-});

@@ -1,1 +1,1 @@
-// SSR enabled by default
+export const prerender = true;

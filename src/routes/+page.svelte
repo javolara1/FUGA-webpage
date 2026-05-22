@@ -5,38 +5,31 @@
 	import About from '$lib/components/landing/About.svelte';
 	import Contact from '$lib/components/landing/Contact.svelte';
 	import Footer from '$lib/components/landing/Footer.svelte';
-	import ContactFormModal from '$lib/components/common/ContactFormModal.svelte';
-	import StatusChip from '$lib/components/common/StatusChip.svelte';
 
 	const { data } = $props();
 
 	let heroCtaVisible = $state(true);
-	let modalOpen = $state(false);
-	let successVisible = $state(false);
 
-	function openModal() {
-		modalOpen = true;
-	}
-
-	function closeModal() {
-		modalOpen = false;
-	}
-
-	function handleSuccess() {
-		successVisible = true;
-	}
-
-	function closeSuccess() {
-		successVisible = false;
+	function handleCtaClick() {
+		const phoneNumber = data.landingPage?.contactSection?.contactSectionPhoneNumber || '5546091930';
+		const cleanNumber = phoneNumber.replace(/\D/g, '');
+		const formattedNumber = cleanNumber.startsWith('52') ? cleanNumber : `52${cleanNumber}`;
+		const whatsappUrl = `https://wa.me/${formattedNumber}?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20FUGA.`;
+		window.open(whatsappUrl, '_blank');
 	}
 </script>
 
 <div class="min-h-screen bg-black text-white">
-	<Header showCta={!heroCtaVisible} onCtaClick={openModal} blogUrl={data.blogUrl} ctaLabel={data.landingPage?.callToActionLabel} />
+	<Header
+		showCta={!heroCtaVisible}
+		onCtaClick={handleCtaClick}
+		blogUrl={data.blogUrl}
+		ctaLabel={data.landingPage?.callToActionLabel}
+	/>
 	<main>
 		<Hero
 			bind:ctaVisible={heroCtaVisible}
-			onCtaClick={openModal}
+			onCtaClick={handleCtaClick}
 			title={data.landingPage?.mainTitle}
 			description={data.landingPage?.mainDescription}
 			ctaLabel={data.landingPage?.callToActionLabel}
@@ -44,10 +37,8 @@
 		/>
 		<Services data={data.landingPage?.serviceSection} />
 		<About data={data.landingPage?.aboutSection} />
-		<Contact data={data.landingPage?.contactSection} onCtaClick={openModal} />
+		<Contact data={data.landingPage?.contactSection} onCtaClick={handleCtaClick} />
 	</main>
 	<Footer data={data.landingPage?.footerSection} />
 </div>
 
-<ContactFormModal open={modalOpen} onClose={closeModal} onSuccess={handleSuccess} />
-<StatusChip visible={successVisible} variant="success" onClose={closeSuccess} />

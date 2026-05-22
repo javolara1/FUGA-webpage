@@ -20,7 +20,7 @@
 
 	const imageUrl = $derived(heroImage?.url || '');
 
-	let ctaElement: HTMLDivElement;
+	let ctaElement = $state<HTMLDivElement>();
 	let ctaSize: 'md' | 'lg' = $state('md');
 
 	$effect(() => {
