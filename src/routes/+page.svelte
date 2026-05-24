@@ -10,9 +10,19 @@
 
 	let heroCtaVisible = $state(true);
 
+	// Extract contact details
+	const phoneNumber = $derived(data.landingPage?.contactSection?.contactSectionPhoneNumber);
+	const locationAddress = $derived(data.landingPage?.contactSection?.contactSectionLocation);
+	const instagramUrl = $derived(
+		data.landingPage?.footerSection?.footerSectionSocialNetworks?.find((n) =>
+			n.LinkLabel.toLowerCase().includes('instagram')
+		)?.LinkUrl ||
+			data.landingPage?.footerSection?.footerSectionSocialNetworks?.[0]?.LinkUrl ||
+			'https://www.instagram.com/somosfugamx/'
+	);
+
 	function handleCtaClick() {
-		const phoneNumber = data.landingPage?.contactSection?.contactSectionPhoneNumber || '5546091930';
-		const cleanNumber = phoneNumber.replace(/\D/g, '');
+		const cleanNumber = phoneNumber?.replace(/\D/g, '') || '5546091930';
 		const formattedNumber = cleanNumber.startsWith('52') ? cleanNumber : `52${cleanNumber}`;
 		const whatsappUrl = `https://wa.me/${formattedNumber}?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20FUGA.`;
 		window.open(whatsappUrl, '_blank');
@@ -34,6 +44,9 @@
 			description={data.landingPage?.mainDescription}
 			ctaLabel={data.landingPage?.callToActionLabel}
 			heroImage={data.landingPage?.heroImage}
+			{phoneNumber}
+			{instagramUrl}
+			{locationAddress}
 		/>
 		<Services data={data.landingPage?.serviceSection} />
 		<About data={data.landingPage?.aboutSection} />

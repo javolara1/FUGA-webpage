@@ -37,12 +37,36 @@ describe('Hero.svelte', () => {
 		expect(description).toHaveTextContent('desarrollo humano');
 	});
 
-	test('should render CTA button', () => {
-		render(Hero, { props: defaultProps });
+	test('should render contact action buttons', () => {
+		render(Hero, {
+			props: {
+				...defaultProps,
+				phoneNumber: '5546091930',
+				instagramUrl: 'https://instagram.com/somosfugamx',
+				locationAddress: 'Luz Saviñon 603bis'
+			}
+		});
 
-		const ctaButton = screen.getByTestId('cta-start-training');
-		expect(ctaButton).toBeInTheDocument();
-		expect(ctaButton).toHaveTextContent('Comienza a Entrenar Hoy');
+		const whatsappCta = screen.getByTestId('cta-whatsapp');
+		const phoneCta = screen.getByTestId('cta-phone');
+		const mapsCta = screen.getByTestId('cta-maps');
+		const instagramCta = screen.getByTestId('cta-instagram');
+
+		expect(whatsappCta).toBeInTheDocument();
+		expect(phoneCta).toBeInTheDocument();
+		expect(mapsCta).toBeInTheDocument();
+		expect(instagramCta).toBeInTheDocument();
+
+		expect(whatsappCta).toHaveAttribute(
+			'href',
+			'https://wa.me/525546091930?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20FUGA.'
+		);
+		expect(phoneCta).toHaveAttribute('href', 'tel:5546091930');
+		expect(mapsCta).toHaveAttribute(
+			'href',
+			'https://www.google.com/maps/search/?api=1&query=Luz%20Savi%C3%B1on%20603bis'
+		);
+		expect(instagramCta).toHaveAttribute('href', 'https://instagram.com/somosfugamx');
 	});
 
 	test('should render background container', () => {

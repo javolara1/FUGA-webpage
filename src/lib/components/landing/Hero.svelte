@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from '$lib/components/common/Button.svelte';
+	import ContactActions from '$lib/components/landing/ContactActions.svelte';
 	import type { StrapiMedia } from '$lib/types';
 
 	let {
@@ -8,7 +8,10 @@
 		title,
 		description,
 		ctaLabel,
-		heroImage
+		heroImage,
+		phoneNumber = null,
+		instagramUrl = null,
+		locationAddress = null
 	} = $props<{
 		ctaVisible?: boolean;
 		onCtaClick?: () => void;
@@ -16,6 +19,9 @@
 		description?: string;
 		ctaLabel?: string;
 		heroImage?: StrapiMedia | null;
+		phoneNumber?: string | null;
+		instagramUrl?: string | null;
+		locationAddress?: string | null;
 	}>();
 
 	const imageUrl = $derived(heroImage?.url || '');
@@ -95,15 +101,8 @@
 				{/if}
 
 				{#if ctaLabel}
-					<div bind:this={ctaElement} class="flex justify-center">
-						<Button
-							variant="primary"
-							size={ctaSize}
-							onclick={onCtaClick}
-							data-testid="cta-start-training"
-						>
-							{ctaLabel}
-						</Button>
+					<div bind:this={ctaElement} class="flex w-full justify-center">
+						<ContactActions {phoneNumber} {instagramUrl} {locationAddress} />
 					</div>
 				{/if}
 			</div>

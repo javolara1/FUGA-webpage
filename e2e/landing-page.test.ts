@@ -27,14 +27,16 @@ test.describe('Landing Page - Desktop', () => {
 		const description = page.locator('[data-testid="hero-description"]');
 		await expect(description).toContainText('FUGA es una comunidad');
 
-		// CTA button text
-		const ctaButton = page.locator('[data-testid="cta-start-training"]');
-		await expect(ctaButton).toContainText('Comienza ahora');
+		// Contact actions check
+		await expect(page.locator('[data-testid="cta-whatsapp"]')).toBeVisible();
+		await expect(page.locator('[data-testid="cta-phone"]')).toBeVisible();
+		await expect(page.locator('[data-testid="cta-maps"]')).toBeVisible();
+		await expect(page.locator('[data-testid="cta-instagram"]')).toBeVisible();
 	});
 
 	test('should redirect to WhatsApp on CTA click', async ({ context, page }) => {
-		// Test primary CTA button using data-testid
-		const startButton = page.locator('[data-testid="cta-start-training"]');
+		// Test WhatsApp CTA button using data-testid
+		const startButton = page.locator('[data-testid="cta-whatsapp"]');
 		await expect(startButton).toBeVisible();
 
 		// Start waiting for popup before clicking
@@ -100,9 +102,9 @@ test.describe('Landing Page - Mobile', () => {
 		await expect(page.locator('[data-testid="hero-heading"]')).toBeVisible();
 		await expect(page.locator('[data-testid="hero-description"]')).toBeVisible();
 
-		// CTA button should be visible
-		const ctaButton = page.locator('[data-testid="cta-start-training"]');
-		await expect(ctaButton).toBeVisible();
+		// Contact buttons should be visible
+		await expect(page.locator('[data-testid="cta-whatsapp"]')).toBeVisible();
+		await expect(page.locator('[data-testid="cta-phone"]')).toBeVisible();
 	});
 
 	test('should maintain content readability on mobile', async ({ page }) => {
@@ -127,7 +129,7 @@ test.describe('Landing Page - Mobile', () => {
 	});
 
 	test('should redirect to WhatsApp on CTA click on mobile', async ({ context, page }) => {
-		const ctaButton = page.locator('[data-testid="cta-start-training"]');
+		const ctaButton = page.locator('[data-testid="cta-whatsapp"]');
 		const popupPromise = context.waitForEvent('page');
 		await ctaButton.click();
 		const popup = await popupPromise;

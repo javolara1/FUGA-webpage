@@ -34,9 +34,18 @@
 			<div class="grid grid-cols-1 gap-8 sm:grid-cols-3">
 				<!-- Location -->
 				{#if data.contactSectionLocation}
-					<div class="flex flex-col items-center text-center">
-						<div class="mb-4 rounded-lg bg-gray-800 p-3">
-							<svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<a
+						href="https://www.google.com/maps/search/?api=1&query={encodeURIComponent(
+							data.contactSectionLocation
+						)}"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group flex flex-col items-center p-6 text-center transition-all duration-300 rounded-2xl border border-white/5 bg-white/0 hover:bg-white/5 hover:border-white/20"
+					>
+						<div
+							class="mb-4 rounded-lg bg-gray-800 p-3 text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-black"
+						>
+							<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
@@ -51,18 +60,29 @@
 								></path>
 							</svg>
 						</div>
-						<h4 class="mb-1 text-lg font-bold">Ubicación</h4>
+						<h4 class="mb-1 text-lg font-bold text-white transition-colors">Ubicación</h4>
 						{#each locationLines as line, index (index)}
-							<p class={index === 0 ? 'text-gray-300' : 'text-gray-400'}>{line}</p>
+							<p
+								class={index === 0
+									? 'text-gray-300 transition-colors group-hover:text-white'
+									: 'text-gray-400 transition-colors group-hover:text-gray-300'}
+							>
+								{line}
+							</p>
 						{/each}
-					</div>
+					</a>
 				{/if}
 
 				<!-- Phone -->
 				{#if data.contactSectionPhoneNumber}
-					<div class="flex flex-col items-center text-center">
-						<div class="mb-4 rounded-lg bg-gray-800 p-3">
-							<svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<a
+						href="tel:{data.contactSectionPhoneNumber.replace(/\D/g, '')}"
+						class="group flex flex-col items-center p-6 text-center transition-all duration-300 rounded-2xl border border-white/5 bg-white/0 hover:bg-white/5 hover:border-white/20"
+					>
+						<div
+							class="mb-4 rounded-lg bg-gray-800 p-3 text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-black"
+						>
+							<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
@@ -71,16 +91,23 @@
 								></path>
 							</svg>
 						</div>
-						<h4 class="mb-1 text-lg font-bold">Teléfono</h4>
-						<p class="text-gray-300">{data.contactSectionPhoneNumber}</p>
-					</div>
+						<h4 class="mb-1 text-lg font-bold text-white transition-colors">Teléfono</h4>
+						<p class="text-gray-300 transition-colors group-hover:text-white">
+							{data.contactSectionPhoneNumber}
+						</p>
+					</a>
 				{/if}
 
 				<!-- Email -->
 				{#if data.contactSectionEmail}
-					<div class="flex flex-col items-center text-center">
-						<div class="mb-4 rounded-lg bg-gray-800 p-3">
-							<svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<a
+						href="mailto:{data.contactSectionEmail}"
+						class="group flex flex-col items-center p-6 text-center transition-all duration-300 rounded-2xl border border-white/5 bg-white/0 hover:bg-white/5 hover:border-white/20"
+					>
+						<div
+							class="mb-4 rounded-lg bg-gray-800 p-3 text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-black"
+						>
+							<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
@@ -89,9 +116,11 @@
 								></path>
 							</svg>
 						</div>
-						<h4 class="mb-1 text-lg font-bold">Correo Electrónico</h4>
-						<p class="text-gray-300">{data.contactSectionEmail}</p>
-					</div>
+						<h4 class="mb-1 text-lg font-bold text-white transition-colors">Correo Electrónico</h4>
+						<p class="text-gray-300 transition-colors group-hover:text-white">
+							{data.contactSectionEmail}
+						</p>
+					</a>
 				{/if}
 			</div>
 

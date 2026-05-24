@@ -139,14 +139,14 @@ describe('/+page.svelte', () => {
 		expect(header).toHaveTextContent('FUGA');
 	});
 
-	test('should render call-to-action button', () => {
+	test('should render contact action buttons', () => {
 		render(Page, { props: defaultProps });
 
-		// Check that CTA button is present
-		const startTrainingButton = screen.getByTestId('cta-start-training');
-
-		expect(startTrainingButton).toBeInTheDocument();
-		expect(startTrainingButton).toHaveTextContent('Comienza a Entrenar Hoy');
+		// Check that contact CTA buttons are present
+		expect(screen.getByTestId('cta-whatsapp')).toBeInTheDocument();
+		expect(screen.getByTestId('cta-phone')).toBeInTheDocument();
+		expect(screen.getByTestId('cta-maps')).toBeInTheDocument();
+		expect(screen.getByTestId('cta-instagram')).toBeInTheDocument();
 	});
 
 	test('should render footer', () => {
